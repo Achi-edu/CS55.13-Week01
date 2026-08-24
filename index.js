@@ -3,9 +3,6 @@ let myHttp = require("http");
 
 let timestamp = new Date().toLocaleString();
 let formattedTimestamp = "[" + timestamp + "]";
-function debug(message) {
-    return "[DEBUG]:" + formattedTimestamp + " " + message;
-}
 
 let myServer = myHttp.createServer(
 
@@ -13,18 +10,17 @@ let myServer = myHttp.createServer(
     let myResponseToggle ;
 
     if (myRequest.url == "/login") {
-        console.log(debug("Endpoint: " + myRequest.url));
-      myResponseToggle = "is valid. Welcome!";
+      console.log("Endpoint: " + myRequest.url);
+      myResponseToggle = "Welcome! You have logged in at " + timestamp;
     } else if (myRequest.url == "/logout") {
-        console.log(debug("Endpoint: " + myRequest.url));
-        myResponseToggle = "is valid. Goodbye!";
-    } else {
-        console.log(debug('Not a valid endpoint: ' + myRequest.url));
-      myResponseToggle = "is not valid.";
+      console.log("Endpoint: " + myRequest.url);
+      myResponseToggle = "Goodbye! You have logged out at " + timestamp;
+    } else if (myRequest) {
+      console.log('Not a valid endpoint: ' + myRequest.url);
+      myResponseToggle = "is not a valid endpoint.";
     }
     
-    let myResponseAction = "Endpoint " + '"' + myRequest.url + '" ' + myResponseToggle;
-      console.log(debug(myResponseAction));
+    let myResponseAction = '"' + myRequest.url + '" ' + myResponseToggle;
 
     myResponse.writeHead(200, {
       "Content-Type": "text/plain",
@@ -33,4 +29,4 @@ let myServer = myHttp.createServer(
   },
 );
 
-myServer.listen(8080, "0.0.0.0");
+myServer.listen(8080, "127.0.0.1");
